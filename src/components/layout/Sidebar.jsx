@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -14,9 +15,12 @@ import {
   Clock3,
   Menu,
   X,
+  LucideLink2,
 } from "lucide-react";
+import Dashboard from "../../pages/Dashboard";
+import Chat from "../../pages/Chat";
 
-export default function Sidebar() {
+export default function Sidebar({ children }) {
   const [openSidebar, setOpenSidebar] = useState(false);
 
   const departments = [
@@ -74,17 +78,17 @@ export default function Sidebar() {
 
         {/* DESKTOP PROFILE */}
         <div className="hidden lg:flex items-center gap-5">
-          <button className="text-[#4f46e5] font-semibold">
+          <Link className="text-[#4f46e5] font-semibold" to="/dashboard">
             Dashboard
-          </button>
+          </Link>
 
-          <button className="text-gray-500 font-medium">
+          <Link className="text-gray-500 font-medium" to="/chat">
             Chat
-          </button>
+          </Link>
 
-          <button className="text-gray-500 font-medium">
+          <Link className="text-gray-500 font-medium" to="/tasks">
             Tasks
-          </button>
+          </Link>
 
           <img
             src="https://i.pravatar.cc/100?img=12"
@@ -205,33 +209,40 @@ export default function Sidebar() {
               active
               icon={<LayoutDashboard size={20} />}
               title="Overview"
+              to="/dashboard"
             />
 
             <SidebarItem
               icon={<MessageSquare size={20} />}
               title="Team Chat"
+              to="/chat"
             />
 
             <SidebarItem
               icon={<ClipboardList size={20} />}
               title="Project Board"
+              to="/projects"
             />
 
             <SidebarItem
               icon={<Users size={20} />}
               title="Office Directory"
+              to="/directory"
             />
 
             <SidebarItem
               icon={<Shield size={20} />}
               title="Admin Settings"
+              to="/admin"
             />
           </div>
         </div>
       </aside>
 
       {/* MAIN */}
-
+      <main className="pt-16 pb-24 md:pb-8 lg:pb-10 px-4 md:px-6 lg:pl-[calc(240px+1.5rem)] lg:pr-8 min-h-screen">
+        {children}
+      </main>
 
       {/* MOBILE BOTTOM NAV */}
       <nav className="fixed bottom-0 left-0 right-0 md:hidden h-20 bg-white border-t border-gray-200 flex items-center justify-around z-50">
@@ -239,21 +250,25 @@ export default function Sidebar() {
           active
           icon={<LayoutDashboard size={22} />}
           title="Dashboard"
+          to="/dashboard"
         />
 
         <MobileNavItem
           icon={<MessageSquare size={22} />}
           title="Chat"
+          to="/chat"
         />
 
         <MobileNavItem
           icon={<ClipboardList size={22} />}
           title="Tasks"
+          to="/tasks"
         />
 
         <MobileNavItem
           icon={<Shield size={22} />}
           title="Settings"
+          to="/settings"
         />
       </nav>
     </div>
@@ -261,9 +276,10 @@ export default function Sidebar() {
 }
 
 /* SIDEBAR ITEM */
-function SidebarItem({ icon, title, active }) {
+function SidebarItem({ icon, title, active, to }) {
   return (
-    <button
+    <Link
+      to={to}
       className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl font-semibold transition ${
         active
           ? "bg-[#eef2ff] text-[#4f46e5]"
@@ -272,14 +288,15 @@ function SidebarItem({ icon, title, active }) {
     >
       {icon}
       {title}
-    </button>
+    </Link>
   );
 }
 
 /* MOBILE NAV ITEM */
-function MobileNavItem({ icon, title, active }) {
+function MobileNavItem({ icon, title, active, to }) {
   return (
-    <button
+    <Link
+      to={to}
       className={`flex flex-col items-center text-xs font-semibold ${
         active ? "text-[#4f46e5]" : "text-gray-400"
       }`}
@@ -287,7 +304,7 @@ function MobileNavItem({ icon, title, active }) {
       {icon}
 
       <span className="mt-1">{title}</span>
-    </button>
+    </Link>
   );
 }
 
