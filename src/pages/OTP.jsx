@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 export default function OTP() {
-  
+
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   // ADD HERE 👇
@@ -113,8 +115,16 @@ export default function OTP() {
               return;
             }
 
-            navigate("/dashboard");
-          }}
+           const user = JSON.parse(
+              localStorage.getItem("pending_user")
+              );
+
+              login(user);
+
+              localStorage.removeItem("pending_user");
+
+              navigate("/dashboard");
+            }}
           >
 
             {/* OTP Inputs */}

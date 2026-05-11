@@ -1,7 +1,11 @@
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { getUsers } from "../utils/storage";
 
 export default function Login() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
 
   return (
     <div className="bg-mesh min-h-screen flex flex-col items-center justify-center font-sans text-gray-800">
@@ -34,6 +38,23 @@ export default function Login() {
               className="w-full mt-8 space-y-5"
               onSubmit={(e) => {
                 e.preventDefault();
+
+                const users = getUsers();
+
+                const foundUser = users.find(
+                  (user) => user.email === email
+                );
+
+                if (!foundUser) {
+                  setError("User not found");
+                  return;
+                }
+
+                localStorage.setItem(
+                  "pending_user",
+                  JSON.stringify(foundUser)
+                );
+
                 navigate("/otp");
               }}
             >
@@ -50,10 +71,20 @@ export default function Login() {
                   <input
                     type="email"
                     required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@company.com"
                     className="w-full pl-10 pr-4 py-3 bg-gray-100 rounded-lg outline-none focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
+                  {/* ERROR MESSAGE */}
+                  {
+                    error && (
+                      <p className="text-red-500 text-sm mt-2">
+                        {error}
+                      </p>
+                    )
+                  }
               </div>
 
               <button className="w-full h-12 bg-indigo-600 text-white rounded-lg flex items-center justify-center gap-2 hover:bg-indigo-500 transition">
