@@ -9,6 +9,9 @@ import ProtectedRoute from "./ProtectedRoute";
 import CreateCompany from "../pages/CreateCompany";
 import InviteUsers from "../pages/InviteUsers";
 import JoinCompany from "../pages/JoinCompany";
+import ManageMembers from "../pages/ManageMembers";
+import Groups from "../pages/Groups";
+import GroupChat from "../pages/GroupChat";
 
 export default function AppRoutes() {
   return (
@@ -29,6 +32,9 @@ export default function AppRoutes() {
       <Route path="/create-company" element={<CreateCompany />} />
       <Route path="/invite-users" element={<InviteUsers />} />
       <Route path="/join-company"element={<JoinCompany />}/>
+      <Route path="/manage-members" element={<ManageMembers />} />
+      <Route path="/groups" element={<Groups />} />
+      <Route path="/group-chat/:groupId" element={<GroupChat />} />
     </Routes>
   );
 }

@@ -1178,14 +1178,14 @@ export default function Dashboard() {
             </p>
           </div>
 
-          {isOwner && (
+          {/* {isOwner && (
             <button
               onClick={() => navigate("/companies")}
               className="text-[#4f46e5] font-semibold"
             >
               View All Companies
             </button>
-          )}
+          )} */}
         </div>
 
         {/* COMPANY CARDS */}
