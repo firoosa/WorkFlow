@@ -121,10 +121,25 @@ export default function Sidebar({ children }) {
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setUserMenuOpen(false)} />
                 <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-gray-100 z-20 overflow-hidden">
-                  <div className="px-4 py-3 border-b border-gray-100">
+                  {/* <div className="px-4 py-3 border-b border-gray-100">
                     <p className="font-semibold text-[#1f2c6c] text-sm truncate">{displayName}</p>
                     <p className="text-xs text-gray-400 truncate">{jobTitle}</p>
-                  </div>
+                  </div> */}
+                  <button
+                    onClick={() => {
+                      navigate("/profile");
+                      setUserMenuOpen(false);
+                    }}
+                    className="w-full text-left px-4 py-3 border-b border-gray-100 hover:bg-gray-50 transition"
+                  >
+                    <p className="font-semibold text-[#1f2c6c] text-sm truncate">
+                      {displayName}
+                    </p>
+
+                    <p className="text-xs text-gray-400 truncate">
+                      {jobTitle}
+                    </p>
+                  </button>
                   <button
                     onClick={handleLogout}
                     className="w-full flex items-center gap-2 px-4 py-3 text-sm text-red-500 hover:bg-red-50 transition font-medium"

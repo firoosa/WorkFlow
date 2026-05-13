@@ -88,7 +88,7 @@ export default function Profile() {
                   </p>
                 </div>
                 <button
-                  onClick={() => navigate("/settings")}
+                  onClick={() => navigate("#")}
                   className="w-9 h-9 min-w-[36px] rounded-xl bg-[#eef2ff] flex items-center justify-center text-[#4f46e5] active:bg-indigo-100 transition shrink-0"
                 >
                   <Pencil size={15} />
