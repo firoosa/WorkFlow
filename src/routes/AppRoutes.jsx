@@ -3,7 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Login from "../pages/Login";
 import OTP from "../pages/OTP";
 import Profile from "../pages/Profile";
-import Chat from "../pages/Chat";
+import Tasks from "../pages/Tasks";
 import Dashboard from "../pages/Dashboard";
 import ProtectedRoute from "./ProtectedRoute";
 import CreateCompany from "../pages/CreateCompany";
@@ -27,7 +27,7 @@ export default function AppRoutes() {
             </ProtectedRoute>
         }
         />
-      <Route path="/chat"  element={<Chat />} />
+      <Route path="/tasks"  element={<Tasks />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/create-company" element={<CreateCompany />} />
       <Route path="/invite-users" element={<InviteUsers />} />
