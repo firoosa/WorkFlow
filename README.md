@@ -1,16 +1,59 @@
-# React + Vite
+# WorkFlow Office App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![license](https://img.shields.io/badge/license-MIT-blue.svg)
 
-Currently, two official plugins are available:
+![preview](src/assets/wf-images/dashdoard.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> WorkFlow Office App is a modern React dashboard for managing companies, teams, members, tasks, and group chat flows in one place.
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Login](/)
+- [OTP Verification](/otp)
+- [Dashboard](/dashboard)
+- [Tasks](/tasks)
+- [Profile](/profile)
+- [Create Company](/create-company)
+- [Invite Users](/invite-users)
+- [Join Company](/join-company)
+- [Manage Members](/manage-members)
+- [Groups](/groups)
+- [Group Chat](/group-chat/:groupId)
 
-## Expanding the ESLint configuration
+## Screenshots
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Dashboard](src/assets/wf-images/dashdoard.png)
+![Create Company](src/assets/wf-images/Create-Company.png)
+![Invite Users](src/assets/wf-images/Invite-Users.png)
+![Profile](src/assets/wf-images/profile.png)
+![Tasks](src/assets/wf-images/Task.png)
+![Create Group](src/assets/wf-images/create-grp.png)
+![Groups](src/assets/wf-images/groups.png)
+![Group Chat](src/assets/wf-images/chat-screeen.png)
+
+## Tech Stack
+
+- React 19 + Vite 8
+- React Router DOM
+- Tailwind CSS
+- Framer Motion
+- Lucide React Icons
+
+## Quick Start
+
+- Clone the repo: `git clone <your-repository-url>`
+- Recommended: `Node.js v20.x` or newer
+- Install: `npm install`
+- Start dev server: `npm run dev`
+- Build: `npm run build`
+- Preview production build: `npm run preview`
+- Open browser: `http://localhost:5173`
+
+## Notes
+
+- Authentication and app data are currently simulated with local storage.
+- Role-based dashboard visibility is available for `owner`, `admin`, and `manager`.
+
+## License
+
+Distributed under the [MIT](LICENSE) license.
